@@ -5,12 +5,8 @@ import JDBC.JdbcRunner;
 import config.ObjectJSON;
 import config.ParserGson;
 import directory.Directory;
-import file.OpenFile;
 import org.apache.log4j.Logger;
 import zip.UnpackZip;
-
-import java.io.IOException;
-import java.util.Scanner;
 
 public class StartUpdateLite implements Runnable {
 
@@ -34,11 +30,10 @@ public class StartUpdateLite implements Runnable {
             //}else if (unpackUpdateZip.existsDirectory(conf.getUpdateVersion())) {
                 logger.warn("Такой архив уже разархивирован - " + conf.getUpdateVersion());
             } else{
-
                 //создание директорий
                 directory.createDirectors(conf.getNameShop_Lite());
                 //распаковать базовый архив
-                unpackBaseZip.unpack("C:\\Users\\AZhirenok\\IdeaProjects\\UpdateLite\\out\\artifacts\\UpdateLite_jar\\shop-lite.zip");
+                unpackBaseZip.unpack("shop-lite.zip");
                 unpackBaseZip.renameBaseFolder();
                 thread.start();
                 //распаковка версии с обновлением
@@ -48,7 +43,6 @@ public class StartUpdateLite implements Runnable {
                 editFile.editeFileLauncherConf(conf.getUpdateVersion());
                 thread.join();
                 new DeleteFile(conf.getPath() + "\\" + conf.getNameShop_Lite() + "\\dump.sql");
-                dialog();
             }
         }catch (Exception e){
             logger.error("Что то пошло не так =( " + e);
@@ -70,24 +64,10 @@ public class StartUpdateLite implements Runnable {
         jdbcRunner.updateParameterValueLoadDictionaryDirectory();
         jdbcRunner.updateParameterValueComProServiceIntegrationDirectory();
         jdbcRunner.updateParameterValuePCardsServiceIntegrationDirectory();
-        jdbcRunner.updateSequenceBasketId();
+        jdbcRunner.updateSequenceBasketNum();
         jdbcRunner.updateSequencePortionId();
+        jdbcRunner.updateSequencePaymentId();
+        jdbcRunner.updateSequenceBasketId();
         jdbcRunner.updateDB(conf.getDb().getScriptsSQL());
-    }
-
-    private static void dialog() throws IOException {
-        Scanner in = new Scanner(System.in);
-        System.out.print("Запустить обновление лайта? ");
-        String YN = in.next();
-        if(YN.equals("Y")){
-            System.out.println("Обновление запущено");
-            new OpenFile(conf.getPath() + "\\" + conf.getNameShop_Lite() + "\\shop-lite\\launcher.exe");
-        }
-        else if (YN.equals("N")){
-            System.out.println("Обновление НЕ запущено");
-        }
-        else {
-            dialog();
-        }
     }
 }

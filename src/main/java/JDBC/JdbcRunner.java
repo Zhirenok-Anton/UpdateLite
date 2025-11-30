@@ -41,7 +41,7 @@ public class JdbcRunner {
         runScripts(script);
     }
 
-    public void updateSequenceBasketId(){
+    public void updateSequenceBasketNum(){
         String script = "ALTER SEQUENCE public.basket_num_sequence RESTART " + System.currentTimeMillis()/1000 + ";";
         runScripts(script);
     }
@@ -49,6 +49,16 @@ public class JdbcRunner {
     public void updateSequencePortionId(){
         String script = "ALTER SEQUENCE public.portion_id_sequence RESTART " + System.currentTimeMillis()/1000 + ";";
                 runScripts(script);
+    }
+
+    public void updateSequenceBasketId(){
+        String script = "ALTER SEQUENCE public.payment_id_sequence RESTART " + System.currentTimeMillis()/1000 + ";";
+        runScripts(script);
+    }
+
+    public void updateSequencePaymentId(){
+        String script = "ALTER SEQUENCE public.basket_id_sequence RESTART " + System.currentTimeMillis()/1000 + ";";
+        runScripts(script);
     }
 
     public void updateDB(ArrayList<String> listScripts){
